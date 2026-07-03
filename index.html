@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Devendra Kushwaha — Backend Developer</title>
+<meta name="description" content="Portfolio of Devendra Kushwaha — Java & Spring Boot backend developer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #1b1e1d;
+    --surface: #232827;
+    --ink: #f0f4f2;
+    --muted: #a3b1ab;
+    --line: #323a37;
+    --accent: #4ade80;
+    --accent-soft: rgba(74,222,128,0.12);
+    --radius: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.7; overflow-x:hidden; }
+  h1,h2,h3 { font-family:'Sora',sans-serif; line-height:1.25; letter-spacing:-0.01em; }
+  a { color:var(--accent); text-decoration:none; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 22px; }
+  section { padding:80px 0; scroll-margin-top:70px; }
+
+  #dot {
+    position:fixed; top:0; left:0; width:8px; height:8px; border-radius:50%;
+    background:var(--accent); pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%); box-shadow:0 0 12px 2px rgba(74,222,128,0.7);
+  }
+  .bubble {
+    position:fixed; border-radius:50%; pointer-events:none; z-index:5;
+    background:rgba(74,222,128,0.35); border:1px solid rgba(74,222,128,0.5);
+    transform:translate(-50%,-50%);
+    animation:bubble-float 1.1s ease-out forwards;
+  }
+  @keyframes bubble-float {
+    0%   { opacity:.9; transform:translate(-50%,-50%) scale(.4); }
+    100% { opacity:0;  transform:translate(calc(-50% + var(--dx)), calc(-50% - 46px)) scale(1.15); }
+  }
+  @media (hover:none), (prefers-reduced-motion:reduce) { #dot, .bubble { display:none; } }
+
+  nav { position:sticky; top:0; z-index:20; background:rgba(27,30,29,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-inner { max-width:1000px; margin:0 auto; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--ink); }
+  .logo span { color:var(--accent); }
+  .nav-links { display:flex; gap:6px; font-size:14px; font-weight:500; }
+  .nav-links a { color:var(--muted); padding:7px 13px; border-radius:999px; transition:color .15s, background .15s; }
+  .nav-links a:hover { color:var(--ink); }
+  .nav-links a.active { color:#0a130e; background:var(--accent); }
+
+  .hero { padding:96px 0 72px; position:relative; z-index:1; }
+  .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:44px; align-items:center; }
+  .eyebrow { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); letter-spacing:.12em; }
+  .hero h1 { font-size:clamp(34px,5vw,54px); margin:14px 0 10px; font-weight:700; }
+  .wave { display:inline-block; animation:wave 1.8s ease-in-out infinite; transform-origin:70% 70%; }
+  @keyframes wave { 0%,100%{transform:rotate(0)} 25%{transform:rotate(16deg)} 50%{transform:rotate(-6deg)} 75%{transform:rotate(10deg)} }
+  @media (prefers-reduced-motion:reduce){ .wave{animation:none} }
+  .hero p.lead { color:var(--muted); font-size:17px; max-width:48ch; }
+  .photo-frame { width:min(300px,80%); aspect-ratio:1; margin:0 auto; border-radius:50%; background:var(--accent-soft); border:2px solid var(--accent); display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 0 60px -10px rgba(74,222,128,.25); }
+  .photo-frame img { width:100%; height:100%; object-fit:cover; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; transition:transform .15s, box-shadow .15s; }
+  .btn:active { transform:scale(.97); }
+  .btn-primary { background:var(--accent); color:#0a130e; }
+  .btn-primary:hover { box-shadow:0 0 24px -4px rgba(74,222,128,.6); }
+  .btn-ghost { border:1.5px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover { border-color:var(--accent); }
+  .btn-row { display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+
+  .sec-head { margin-bottom:36px; }
+  .sec-head .eyebrow { display:block; margin-bottom:6px; }
+  .sec-head h2 { font-size:30px; font-weight:600; }
+
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; position:relative; z-index:1; }
+
+  .about-card { color:var(--muted); max-width:72ch; font-size:16.5px; }
+  .about-card strong { color:var(--ink); }
+
+  .edu-grid { display:grid; gap:16px; }
+  .edu { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .edu h3 { font-size:17px; margin-bottom:4px; }
+  .edu p { color:var(--muted); font-size:14.5px; }
+  .edu .year { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); white-space:nowrap; }
+
+  .exp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .exp h3 { font-size:16.5px; margin-bottom:8px; color:var(--accent); }
+  .exp p { color:var(--muted); font-size:15px; }
+  .exp p a { font-weight:600; }
+  .exp .tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:2px 10px; margin-bottom:10px; }
+
+  .journey { position:relative; padding-left:34px; }
+  .journey::before { content:''; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:var(--line); }
+  .stop { position:relative; padding-bottom:34px; }
+  .stop:last-child { padding-bottom:0; }
+  .stop::before { content:''; position:absolute; left:-31px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .stop .when { font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent); }
+  .stop h3 { font-size:17px; margin:2px 0 4px; }
+  .stop p { color:var(--muted); font-size:15px; max-width:60ch; }
+
+  .social-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+  .social { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center; color:var(--ink); font-weight:600; font-size:15px; transition:border-color .15s, transform .15s, box-shadow .15s; position:relative; z-index:1; }
+  .social:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 12px 24px -12px rgba(74,222,128,.35); }
+  .social svg { width:28px; height:28px; fill:var(--accent); margin-bottom:8px; }
+  .social small { display:block; color:var(--muted); font-weight:400; font-size:12.5px; margin-top:2px; }
+
+  .resume-band { position:relative; z-index:1; overflow:hidden; background:linear-gradient(135deg, rgba(74,222,128,.16), rgba(74,222,128,.04)); border:1px solid var(--accent); border-radius:var(--radius); padding:52px 30px; text-align:center; }
+  .resume-band::before { content:'{ }'; position:absolute; right:24px; top:10px; font-family:'JetBrains Mono',monospace; font-size:80px; color:rgba(74,222,128,.08); }
+  .resume-band .eyebrow { display:block; margin-bottom:8px; }
+  .resume-band h2 { font-size:28px; margin-bottom:8px; }
+  .resume-band p { color:var(--muted); margin-bottom:24px; max-width:52ch; margin-left:auto; margin-right:auto; }
+  .resume-meta { display:flex; gap:20px; justify-content:center; margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); flex-wrap:wrap; }
+  .resume-meta span::before { content:'✓ '; color:var(--accent); }
+
+  .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .contact-card h3 { font-size:15px; color:var(--muted); font-weight:500; margin-bottom:6px; }
+  .contact-card p { font-size:17px; font-weight:600; }
+  .contact-card a { color:var(--ink); }
+  .contact-card a:hover { color:var(--accent); }
+
+  footer { border-top:1px solid var(--line); padding:26px 0 36px; text-align:center; color:var(--muted); font-size:13.5px; position:relative; z-index:1; }
+
+  @media (max-width:760px){ .hero-grid{grid-template-columns:1fr;} .photo-frame{order:-1;} .nav-links{display:none;} section{padding:58px 0;} }
+</style>
+</head>
+<body>
+
+<div id="dot"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">devendra</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#journey">Journey</a>
+      <a href="#social">Connect</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="home">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">WELCOME TO MY WORLD</span>
+      <h1>Hi <span class="wave">👋</span>, I'm Devendra Kushwaha</h1>
+      <p class="lead">Software Engineer who turns ideas into reality — backend developer working with Java &amp; Spring Boot, currently interning at MoveInSync.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="resume.pdf" download="Devendra_Kushwaha_Resume.pdf">⬇ Download my CV</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="photo-frame">
+      <img src="photo.jpg" alt="Devendra Kushwaha" />
+    </div>
+  </div>
+</header>
+
+<section id="about" class="wrap">
+  <div class="sec-head"><span class="eyebrow">01</span><h2>About me</h2></div>
+  <div class="card about-card">
+    <p>Hi! I'm <strong>Devendra Kushwaha</strong>, a backend developer and a passionate learner. I love working with servers, databases, and APIs — the engine behind every great application. As a fresher, I bring fresh energy, strong problem-solving skills, and a hunger to learn. I'm currently looking for an opportunity where I can grow and build reliable software.</p>
+  </div>
+</section>
+
+<section id="education" class="wrap">
+  <div class="sec-head"><span class="eyebrow">02</span><h2>Education</h2></div>
+  <div class="edu-grid">
+    <div class="card edu">
+      <div><h3>B.Tech — Computer Science &amp; Engineering</h3><p>Shambhunath Institute of Engineering and Technology, Prayagraj</p></div>
+      <span class="year">2024 — 2028</span>
+    </div>
+    <div class="card edu">
+      <div><h3>Class XII (CBSE)</h3><p>D.P. Memorial Public School</p></div>
+      <span class="year">2024</span>
+    </div>
+    <div class="card edu">
+      <div><h3>Class X</h3><p>M.V. Convent Inter College</p></div>
+      <span class="year">2022</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="sec-head"><span class="eyebrow">03</span><h2>Experience &amp; learning</h2></div>
+  <div class="exp-grid">
+    <div class="card exp">
+      <span class="tag">2026 — Present</span>
+      <h3>Backend Developer Intern · MoveInSync</h3>
+      <p>Working with the backend team on Spring Boot services and REST APIs — real-world codebases, Git workflows, and API testing with Postman.</p>
+    </div>
+    <div class="card exp">
+      <span class="tag">Backend stack</span>
+      <h3>Java &amp; Spring ecosystem</h3>
+      <p>Spring Boot, Spring MVC, Spring Security, Spring Validation, REST APIs, JPA/Hibernate, PostgreSQL — plus Git &amp; GitHub, Postman, Maven, and Docker.</p>
+    </div>
+    <div class="card exp">
+      <span class="tag">Projects</span>
+      <h3>Built with Spring Boot</h3>
+      <p><a href="https://github.com/DEV13022007/rideapp" target="_blank" rel="noopener">Ride App</a> — backend for a ride-booking application. <a href="https://github.com/DEV13022007/StudentManagement" target="_blank" rel="noopener">Student Management</a> — CRUD system for student records.</p>
+    </div>
+    <div class="card exp">
+      <span class="tag">Foundations</span>
+      <h3>DSA &amp; problem solving</h3>
+      <p>Strong OOP concepts and consistent DSA practice — 75+ LeetCode problems across arrays, strings, linked lists, and trees.</p>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="wrap">
+  <div class="sec-head"><span class="eyebrow">04</span><h2>My journey</h2></div>
+  <div class="journey">
+    <div class="stop"><span class="when">2022</span><h3>Passed 10th</h3><p>First spark of interest in computers.</p></div>
+    <div class="stop"><span class="when">2024</span><h3>Passed 12th &amp; started B.Tech CSE</h3><p>Joined SIET Prayagraj and stepped into the world of computer science.</p></div>
+    <div class="stop"><span class="when">2025</span><h3>Learned Java deeply, then Spring Boot &amp; DSA</h3><p>Fell in love with backend logic — building APIs and solving problems.</p></div>
+    <div class="stop"><span class="when">2026</span><h3>Interning at MoveInSync (ongoing)</h3><p>Building real-world backend skills as a Backend Developer Intern.</p></div>
+    <div class="stop"><span class="when">Next</span><h3>Growing as a backend engineer</h3><p>Looking for opportunities to build reliable software and keep leveling up.</p></div>
+  </div>
+</section>
+
+<section id="social" class="wrap">
+  <div class="sec-head"><span class="eyebrow">05</span><h2>Connect with me</h2></div>
+  <div class="social-grid">
+    <a class="social" href="https://github.com/DEV13022007" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      GitHub<small>@DEV13022007</small>
+    </a>
+    <a class="social" href="https://www.linkedin.com/in/devendra-kushwaha-29a283330" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      LinkedIn<small>Devendra Kushwaha</small>
+    </a>
+    <a class="social" href="https://leetcode.com/u/Devkushwaha13/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M16.1 2.7 8.4 10.4a5.6 5.6 0 0 0 0 7.9l4.1 4.1a1.3 1.3 0 0 0 1.9-1.9l-4.1-4.1a2.9 2.9 0 0 1 0-4.1l7.7-7.7a1.3 1.3 0 1 0-1.9-1.9zM13 5.9l-1.9 1.9 5.6 5.6a1.3 1.3 0 0 0 1.9-1.9L13 5.9zm7.6 8.2h-7a1.3 1.3 0 1 0 0 2.7h7a1.3 1.3 0 1 0 0-2.7z"/></svg>
+      LeetCode<small>@Devkushwaha13</small>
+    </a>
+    <a class="social" href="https://www.instagram.com/devendrak_.13/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+      Instagram<small>@devendrak_.13</small>
+    </a>
+    <a class="social" href="https://wa.me/918470936374" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87a9.8 9.8 0 0 1 6.98 2.9 9.8 9.8 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.88 9.88zm8.4-18.28A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.4z"/></svg>
+      WhatsApp<small>chat with me</small>
+    </a>
+  </div>
+</section>
+
+<section id="resume" class="wrap">
+  <div class="resume-band">
+    <span class="eyebrow">MY RESUME</span>
+    <h2>Grab my resume in one click</h2>
+    <p>Everything about me — skills, education, internship, and projects — packed into one clean PDF. Always the latest version.</p>
+    <a class="btn btn-primary" href="resume.pdf" download="Devendra_Kushwaha_Resume.pdf">⬇ Download resume / CV</a>
+    <div class="resume-meta">
+      <span>PDF format</span>
+      <span>1 page</span>
+      <span>Updated 2026</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="sec-head"><span class="eyebrow">06</span><h2>Any query? Contact me</h2></div>
+  <div class="contact-grid">
+    <div class="card contact-card"><h3>Email</h3><p><a href="mailto:kushwahadevendra002@gmail.com">kushwahadevendra002@gmail.com</a></p></div>
+    <div class="card contact-card"><h3>Best reason to contact</h3><p>Internships · Jobs · Projects · Collaboration</p></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Built with ❤ by Devendra Kushwaha · Java &amp; Spring Boot</div></footer>
+
+<script>
+  const dot = document.getElementById('dot');
+  let lastBubble = 0;
+  addEventListener('mousemove', e => {
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+    const now = performance.now();
+    if (now - lastBubble > 45) {
+      lastBubble = now;
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 5 + Math.random() * 11;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (e.clientX + (Math.random() * 24 - 12)) + 'px';
+      b.style.top = (e.clientY + (Math.random() * 24 - 12)) + 'px';
+      b.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1200);
+    }
+  });
+
+  const links = document.querySelectorAll('.nav-links a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    let current = 0;
+    sections.forEach((s, i) => { if (s && scrollY >= s.offsetTop - 120) current = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === current));
+  }, { passive: true });
+</script>
+
+</body>
+</html>
